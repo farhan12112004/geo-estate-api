@@ -1,8 +1,8 @@
 const express = require('express');
-const IndexRouter = express.Router();
+const router = express.Router();
 
-module.exports = IndexRouter;
+module.exports = router;
 
-indexRouter.get('/', (req, res)=>{
+router.get('/', (req, res)=>{
     res.send("Geo Estate API");
 })
