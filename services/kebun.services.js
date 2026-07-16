@@ -3,18 +3,20 @@ const path = require("node:path");
 
 const filePath = path.join(__dirname, "..", "data", "kebun.geojson");
 
-async function getAllKebun() {
+async function readGeojson(){
     const file = await fs.readFile(filePath, "utf-8");
 
     const geojson = JSON.parse(file);
+}
+async function getAllKebun() {
+    const geojson = await readGeojson();
 
     return geojson.features;
     
 }
 
 async function getKebunByEstate(kode){
-    const file = await fs.readFile(filePath, "utf-8");
-    const geojson = JSON.parse(file);
+    const geojson = await readGeojson();
     const kebun = geojson.features.find((item)=>{
         return item.properties.ESTATE === kode;
     });

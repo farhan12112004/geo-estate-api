@@ -28,12 +28,12 @@ async function getKebunByEstate(req, res){
         if(!data){
             return res.status(404).json({
                 succes : false,
-                message : "Kebun Tidak diTemukan. "
+                message : "Kebun Tidak ditemukan. "
             });
         }
         res.status(200).json({
             succes : true,
-            message : "Data Kebun Berhasil di Temukan. ",
+            message : "Data Kebun Berhasil ditemukan. ",
             data : data
         });
     } catch(error){
