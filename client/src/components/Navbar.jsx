@@ -6,7 +6,7 @@ function Navbar() {
 
             <div className="brand">
             <h1>Geo Estate Mapping</h1>
-            <p>Estate Information System</p>
+            <p>Pemetaan Sistem Informasi Geografis Perkebunan</p>
             </div>
 
         </header>
