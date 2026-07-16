@@ -21,17 +21,21 @@ async function getAllKebun(req, res){
 
 async function getKebunByEstate(req, res){
     try{
-        const estate = req.params.estate;
+        const kode = req.params.kode;
 
-        const data = await kebunServices.getKebunByEstate(estate);
+        const data = await kebunServices.getKebunByEstate(kode);
 
         if(!data){
             return res.status(404).json({
                 succes : false,
-                message : "Kebun Tidak diTemukan"
+                message : "Kebun Tidak diTemukan. "
             });
         }
-        res.status(200).json(data);
+        res.status(200).json({
+            succes : true,
+            message : "Data Kebun Berhasil di Temukan. ",
+            data : data
+        });
     } catch(error){
 
         res.status(500).json({
