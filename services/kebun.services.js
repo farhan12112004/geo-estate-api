@@ -12,6 +12,16 @@ async function getAllKebun() {
     
 }
 
+async function getKebunByEstate(estate){
+    const file = await fs.readFile(filePath, "utf-8");
+    const geojson = JSON.parse(file);
+    const kebun = geojson.features.find((item)=>{
+        return item.properties.ESTATE === estate;
+    });
+
+    return kebun;
+}
+
 module.exports = {
     getAllKebun,
 };
