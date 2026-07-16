@@ -24,4 +24,5 @@ async function getKebunByEstate(estate){
 
 module.exports = {
     getAllKebun,
+    getKebunByEstate,
 };

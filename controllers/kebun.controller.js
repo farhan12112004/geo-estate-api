@@ -19,6 +19,30 @@ async function getAllKebun(req, res){
     }
 }
 
+async function getKebunByEstate(req, res){
+    try{
+        const estate = req.params.estate;
+
+        const data = await kebunServices.getKebunByEstate(estate);
+
+        if(!data){
+            return res.status(404).json({
+                succes : false,
+                message : "Kebun Tidak diTemukan"
+            });
+        }
+        res.status(200).json(data);
+    } catch(error){
+
+        res.status(500).json({
+            succes : false,
+            message: error.message
+        });
+    }
+
+}
+
 module.exports = {
     getAllKebun,
+    getKebunByEstate,
 };
