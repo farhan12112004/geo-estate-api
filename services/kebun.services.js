@@ -1,7 +1,17 @@
-const kebunData = require("../data/kebun.data");
-const kebunServices = {
-    fetchAllKebun(){
-        return kebunData;
-    }
+const fs = require("node:fs/promises");
+const path = require("node:path");
+
+const filePath = path.join(__dirname, "..", "data", "kebun.geojson");
+
+async function getAllKebun() {
+    const file = await fs.readFile(filePath, "utf-8");
+
+    const geojson = JSON.parse(file);
+
+    return geojson.features;
+    
 }
-module.exports = kebunServices;
+
+module.exports = {
+    getAllKebun,
+};
