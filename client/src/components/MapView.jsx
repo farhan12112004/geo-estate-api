@@ -71,10 +71,10 @@ function MapView() {
                          onEachFeature={(feature, layer) => {
                             layer.bindPopup(`
                                 <div style="min-width:160px">
-                                <strong>Estate</strong><br/>
+                                <strong>Kode Kebun</strong><br/>
                                 ${feature.properties.ESTATE}
                                 <hr style="margin:6px 0">
-                                <strong>Manager</strong><br/>
+                                <strong>Nama Kebun</strong><br/>
                                 ${feature.properties.ESTATE_MAN}
                                 </div>
                                 `);
