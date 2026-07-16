@@ -7,6 +7,7 @@ async function readGeojson(){
     const file = await fs.readFile(filePath, "utf-8");
 
     const geojson = JSON.parse(file);
+    return geojson;
 }
 async function getAllKebun() {
     const geojson = await readGeojson();
