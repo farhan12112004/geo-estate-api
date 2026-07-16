@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const kebunController = require("../controller/kebun.controllers")
+const kebunController = require("../controllers/kebun.controller")
 
 
 router.get('/', kebunController.getAllKebun);
