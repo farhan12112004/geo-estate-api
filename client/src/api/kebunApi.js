@@ -1,11 +1,9 @@
-async function getAllKebun(){
-    const response = await fetch("http://localhost:3000/api/kebun");
+export async function getAllKebun() {
+    const response = await fetch(
+        "https://geo-estate-api.vercel.app/api/kebun"
+    );
 
     const result = await response.json();
 
     return result.data;
-}
-
-export{
-    getAllKebun,
 }
