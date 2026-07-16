@@ -1,7 +1,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 
-const filePath = path.join(__dirname, "..", "data", "kebun.geojson");
+const filePath = path.join(__dirname, "..", "data", "Kebun.geojson");
 
 async function readGeojson(){
     const file = await fs.readFile(filePath, "utf-8");
